@@ -1,0 +1,58 @@
+#include <stdio.h>
+#include <string.h>
+
+#define SIZE 50
+
+typedef struct {
+    int id;
+    char name[50];
+    int age;
+    char phoneNumber[15];
+} Student;
+
+int main() {
+    Student students[SIZE] = {
+        {1, "Nguyen Van A", 20, "0909123456"},
+        {2, "Le Thi B", 21, "0911222333"},
+        {3, "Tran Van C", 19, "0988777666"},
+        {4, "Pham Thi D", 22, "0977444333"},
+        {5, "Hoang Van E", 18, "0933555777"}
+    };
+
+    int currentSize = 5;
+    int deleteId;
+    int index = -1;
+
+    printf("Nhap id sinh vien can xoa: ");
+    scanf("%d", &deleteId);
+
+    for (int i = 0; i < currentSize; i++) {
+        if (students[i].id == deleteId) {
+            index = i;
+            break;
+        }
+    }
+
+    if (index == -1) {
+        printf("Khong ton tai sinh vien co id = %d\n", deleteId);
+    } else {
+        for (int i = index; i < currentSize - 1; i++) {
+            students[i] = students[i + 1];
+        }
+        currentSize--;
+
+        printf("Da xoa sinh vien co id = %d\n", deleteId);
+    }
+
+    printf("\n===== DANH SACH SINH VIEN =====\n");
+    for (int i = 0; i < currentSize; i++) {
+        printf("ID: %d | Name: %s | Age: %d | Phone: %s\n",
+               students[i].id,
+               students[i].name,
+               students[i].age,
+               students[i].phoneNumber);
+    }
+
+    return 0;
+}
+
